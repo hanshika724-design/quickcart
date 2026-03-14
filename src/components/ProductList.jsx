@@ -2,7 +2,8 @@ import React from "react";
 import ProductCard from "./ProductCard";
 import "../styles/ProductList.css";
 
-function ProductList({ products }) {
+function ProductList({ products, onAddToCart }) {
+
   return (
     <section className="product-list">
 
@@ -10,10 +11,11 @@ function ProductList({ products }) {
 
       <div className="product-grid">
 
-        {products.map((product) => (
+        {products.map(product => (
           <ProductCard
             key={product.id}
             product={product}
+            onAddToCart={onAddToCart}
           />
         ))}
 
@@ -21,6 +23,7 @@ function ProductList({ products }) {
 
     </section>
   );
+
 }
 
 export default ProductList;
